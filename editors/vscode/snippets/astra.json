@@ -1,0 +1,42 @@
+{
+	"Strict module": {
+		"prefix": "module",
+		"body": ["--!strict", "", "local ${1:${TM_FILENAME_BASE}} = {}", "", "$0", "", "return ${1}"],
+		"description": "A strict module that returns a table"
+	},
+	"Service": {
+		"prefix": "service",
+		"body": ["local ${1:Players} = game:GetService(\"${1}\")"],
+		"description": "Get an engine service"
+	},
+	"Require": {
+		"prefix": "req",
+		"body": ["local ${1:Module} = require(\"${2:./${1}}\")"],
+		"description": "Require a module by path"
+	},
+	"Function returning a Result": {
+		"prefix": "tryfn",
+		"body": [
+			"local function ${1:name}(${2}): Result<${3:T}, ${4:string}>",
+			"\tlocal ${5:value} = try ${6:step()}",
+			"\treturn Result.ok(${5})",
+			"end"
+		],
+		"description": "A function that unwraps Results with try"
+	},
+	"Opaque type": {
+		"prefix": "opaque",
+		"body": [
+			"export opaque type ${1:Id} = ${2:number}",
+			"",
+			"function ${TM_FILENAME_BASE}.decode(raw: ${2}): ${1} return raw end",
+			"function ${TM_FILENAME_BASE}.encode(id: ${1}): ${2} return id end"
+		],
+		"description": "An opaque type with its constructors"
+	},
+	"Connect": {
+		"prefix": "connect",
+		"body": ["${1:signal}:Connect(function(${2})", "\t$0", "end)"],
+		"description": "Connect a function to a signal"
+	}
+}

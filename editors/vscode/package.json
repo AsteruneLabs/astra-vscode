@@ -1,0 +1,287 @@
+{
+	"name": "astra",
+	"displayName": "Astra for Asterune",
+	"description": "Astra, Asterune's scripting language: Studio's checker, completion, hovers, navigation and highlighting in VS Code, for games, plugins and Asterune Studio's own source.",
+	"version": "0.1.0",
+	"publisher": "asterune",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/AsteruneLabs/astra-vscode.git",
+		"directory": "editors/vscode"
+	},
+	"icon": "images/icon.png",
+	"engines": {
+		"vscode": "^1.90.0"
+	},
+	"categories": [
+		"Programming Languages",
+		"Linters",
+		"Formatters",
+		"Themes"
+	],
+	"keywords": [
+		"astra",
+		"asterune",
+		"luau",
+		"lua",
+		"game engine"
+	],
+	"main": "./out/extension.js",
+	"activationEvents": [
+		"onLanguage:astra",
+		"workspaceContains:**/*.astra",
+		"workspaceContains:asterune.json"
+	],
+	"contributes": {
+		"languages": [
+			{
+				"id": "astra",
+				"aliases": [
+					"Astra",
+					"astra"
+				],
+				"extensions": [
+					".astra"
+				],
+				"filenames": [],
+				"configuration": "./language-configuration.json",
+				"icon": {
+					"light": "./images/astra-file.svg",
+					"dark": "./images/astra-file.svg"
+				}
+			}
+		],
+		"grammars": [
+			{
+				"language": "astra",
+				"scopeName": "source.astra",
+				"path": "./syntaxes/astra.tmLanguage.json"
+			},
+			{
+				"scopeName": "markdown.astra.codeblock",
+				"path": "./syntaxes/astra-markdown.tmLanguage.json",
+				"injectTo": [
+					"text.html.markdown"
+				],
+				"embeddedLanguages": {
+					"meta.embedded.block.astra": "astra"
+				}
+			}
+		],
+		"themes": [
+			{
+				"label": "Asterune Dark",
+				"uiTheme": "vs-dark",
+				"path": "./themes/asterune-dark-color-theme.json"
+			},
+			{
+				"label": "Asterune Light",
+				"uiTheme": "vs",
+				"path": "./themes/asterune-light-color-theme.json"
+			}
+		],
+		"semanticTokenTypes": [
+			{
+				"id": "literal",
+				"superType": "keyword",
+				"description": "nil, true and false"
+			},
+			{
+				"id": "selfParameter",
+				"superType": "parameter",
+				"description": "self"
+			},
+			{
+				"id": "global",
+				"superType": "variable",
+				"description": "A global of the engine or the language"
+			},
+			{
+				"id": "library",
+				"superType": "namespace",
+				"description": "A built-in library (math, string, task…)"
+			},
+			{
+				"id": "field",
+				"superType": "property",
+				"description": "A table's field"
+			},
+			{
+				"id": "child",
+				"superType": "property",
+				"description": "A child instance of the place (world.Baseplate)"
+			},
+			{
+				"id": "constant",
+				"superType": "variable",
+				"description": "A constant (UPPER_CASE)"
+			},
+			{
+				"id": "unresolved",
+				"superType": "variable",
+				"description": "A name the checker cannot find"
+			}
+		],
+		"semanticTokenModifiers": [
+			{
+				"id": "unused",
+				"description": "Declared and never read"
+			}
+		],
+		"semanticTokenScopes": [
+			{
+				"language": "astra",
+				"scopes": {
+					"literal": [
+						"constant.language.astra"
+					],
+					"selfParameter": [
+						"variable.language.self.astra"
+					],
+					"global": [
+						"support.variable.global.astra"
+					],
+					"library": [
+						"support.class.library.astra"
+					],
+					"field": [
+						"variable.other.property.astra"
+					],
+					"child": [
+						"variable.other.property.child.astra"
+					],
+					"constant": [
+						"variable.other.constant.astra"
+					],
+					"unresolved": [
+						"variable.other.unresolved.astra"
+					],
+					"event": [
+						"variable.other.event.astra"
+					]
+				}
+			}
+		],
+		"configuration": {
+			"title": "Astra",
+			"properties": {
+				"astra.projects": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"default": [],
+					"markdownDescription": "Folders to load as Astra projects besides the workspace's: a game (`asterune.json`), a package or plugin (`package.json`), or an Asterune engine checkout, whose packages are loaded as the engine installs them. `~` is your home folder.",
+					"scope": "machine-overridable"
+				},
+				"astra.enginePath": {
+					"type": "string",
+					"default": "",
+					"markdownDescription": "An Asterune engine checkout to take the engine's packages from when a game has no copies under `.asterune/astra/packages` (it is loaded as a project too). Found automatically when the workspace or `#astra.projects#` holds one.",
+					"scope": "machine-overridable"
+				},
+				"astra.definitionFiles": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					},
+					"default": [],
+					"markdownDescription": "Definition files (`.d.astra`) read after the engine's own: globals and classes your scripts can use.",
+					"scope": "machine-overridable"
+				},
+				"astra.diagnostics.workspace": {
+					"type": "boolean",
+					"default": true,
+					"markdownDescription": "Check every script of each project in the background and list its problems, not only the open files'."
+				},
+				"astra.inlayHints.types": {
+					"type": "boolean",
+					"default": true,
+					"markdownDescription": "Show the type the checker found for each local declared without one, as Studio's editor does."
+				},
+				"astra.server.path": {
+					"type": "string",
+					"default": "",
+					"markdownDescription": "The `astra-ls` executable. Empty: the one bundled with the extension, else a development build beside it (`target/release/astra-ls`), else `astra-ls` on the `PATH`.",
+					"scope": "machine-overridable"
+				},
+				"astra.trace.server": {
+					"type": "string",
+					"enum": [
+						"off",
+						"messages",
+						"verbose"
+					],
+					"default": "off",
+					"description": "Log the messages between VS Code and the Astra language server."
+				}
+			}
+		},
+		"configurationDefaults": {
+			"[astra]": {
+				"editor.insertSpaces": false,
+				"editor.tabSize": 4,
+				"editor.semanticHighlighting.enabled": true,
+				"editor.wordBasedSuggestions": "off",
+				"editor.suggest.insertMode": "replace",
+				"editor.bracketPairColorization.enabled": true
+			}
+		},
+		"commands": [
+			{
+				"command": "astra.restartServer",
+				"title": "Restart Language Server",
+				"category": "Astra"
+			},
+			{
+				"command": "astra.showProjects",
+				"title": "Show Projects",
+				"category": "Astra"
+			},
+			{
+				"command": "astra.addProject",
+				"title": "Add Project Folder…",
+				"category": "Astra"
+			},
+			{
+				"command": "astra.openEngineApi",
+				"title": "Open Engine API Definitions",
+				"category": "Astra"
+			},
+			{
+				"command": "astra.showOutput",
+				"title": "Show Language Server Output",
+				"category": "Astra"
+			}
+		],
+		"snippets": [
+			{
+				"language": "astra",
+				"path": "./snippets/astra.json"
+			}
+		]
+	},
+	"scripts": {
+		"grammar": "python3 scripts/grammar.py && python3 scripts/themes.py",
+		"build": "esbuild src/extension.ts --bundle --outfile=out/extension.js --external:vscode --format=cjs --platform=node --target=node18 --minify --sourcemap",
+		"watch": "npm run build -- --watch",
+		"check": "tsc --noEmit -p .",
+		"test": "node --test test/*.test.mjs",
+		"server": "cargo build --release --manifest-path ../../Cargo.toml && node scripts/copy-server.mjs",
+		"package": "npm run check && npm run build && npm run server && vsce package --no-dependencies",
+		"vscode:prepublish": "npm run check && npm run build"
+	},
+	"dependencies": {
+		"vscode-languageclient": "^9.0.1"
+	},
+	"devDependencies": {
+		"@types/node": "^20.0.0",
+		"@types/vscode": "~1.90.0",
+		"@vscode/vsce": "^3.0.0",
+		"esbuild": "^0.24.0",
+		"typescript": "^5.6.0",
+		"vscode-oniguruma": "^2.0.1",
+		"vscode-textmate": "^9.1.0"
+	}
+}

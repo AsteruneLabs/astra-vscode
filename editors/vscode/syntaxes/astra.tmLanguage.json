@@ -1,0 +1,603 @@
+{
+	"$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+	"name": "Astra",
+	"scopeName": "source.astra",
+	"fileTypes": [
+		"astra"
+	],
+	"patterns": [
+		{
+			"include": "#shebang"
+		},
+		{
+			"include": "#directive"
+		},
+		{
+			"include": "#expression"
+		}
+	],
+	"repository": {
+		"shebang": {
+			"match": "\\A(#!).*$",
+			"name": "comment.line.shebang.astra"
+		},
+		"directive": {
+			"match": "^(--!)(strict|nonstrict|nocheck|native|optimize(?:\\s+\\d)?)\\s*$",
+			"captures": {
+				"1": {
+					"name": "punctuation.definition.directive.astra"
+				},
+				"2": {
+					"name": "keyword.other.directive.astra"
+				}
+			},
+			"name": "meta.directive.astra"
+		},
+		"comments": {
+			"patterns": [
+				{
+					"begin": "--\\[(=*)\\[",
+					"end": "\\]\\1\\]",
+					"name": "comment.block.astra",
+					"beginCaptures": {
+						"0": {
+							"name": "punctuation.definition.comment.begin.astra"
+						}
+					},
+					"endCaptures": {
+						"0": {
+							"name": "punctuation.definition.comment.end.astra"
+						}
+					}
+				},
+				{
+					"begin": "---(?!-)",
+					"end": "$",
+					"name": "comment.line.documentation.astra",
+					"beginCaptures": {
+						"0": {
+							"name": "punctuation.definition.comment.astra"
+						}
+					},
+					"patterns": [
+						{
+							"match": "(@[A-Za-z_]+)\\b(?:\\s+([A-Za-z_][A-Za-z0-9_]*))?",
+							"captures": {
+								"1": {
+									"name": "storage.type.class.doc.astra"
+								},
+								"2": {
+									"name": "variable.parameter.doc.astra"
+								}
+							}
+						},
+						{
+							"match": "`[^`]*`",
+							"name": "markup.inline.raw.doc.astra"
+						}
+					]
+				},
+				{
+					"begin": "--",
+					"end": "$",
+					"name": "comment.line.double-dash.astra",
+					"beginCaptures": {
+						"0": {
+							"name": "punctuation.definition.comment.astra"
+						}
+					},
+					"patterns": [
+						{
+							"match": "\\b(TODO|FIXME|XXX|HACK|NOTE)\\b",
+							"name": "keyword.other.todo.astra"
+						}
+					]
+				}
+			]
+		},
+		"escapes": {
+			"patterns": [
+				{
+					"match": "\\\\(?:[abfnrtvz\\\\\\\"'`{}\\n]|x\\h{2}|\\d{1,3}|u\\{\\h+\\})",
+					"name": "constant.character.escape.astra"
+				},
+				{
+					"match": "\\\\.",
+					"name": "invalid.illegal.escape.astra"
+				}
+			]
+		},
+		"strings": {
+			"patterns": [
+				{
+					"begin": "\\[(=*)\\[",
+					"end": "\\]\\1\\]",
+					"name": "string.quoted.other.multiline.astra",
+					"beginCaptures": {
+						"0": {
+							"name": "punctuation.definition.string.begin.astra"
+						}
+					},
+					"endCaptures": {
+						"0": {
+							"name": "punctuation.definition.string.end.astra"
+						}
+					}
+				},
+				{
+					"begin": "\"",
+					"end": "\"|$",
+					"name": "string.quoted.double.astra",
+					"beginCaptures": {
+						"0": {
+							"name": "punctuation.definition.string.begin.astra"
+						}
+					},
+					"endCaptures": {
+						"0": {
+							"name": "punctuation.definition.string.end.astra"
+						}
+					},
+					"patterns": [
+						{
+							"include": "#escapes"
+						}
+					]
+				},
+				{
+					"begin": "'",
+					"end": "'|$",
+					"name": "string.quoted.single.astra",
+					"beginCaptures": {
+						"0": {
+							"name": "punctuation.definition.string.begin.astra"
+						}
+					},
+					"endCaptures": {
+						"0": {
+							"name": "punctuation.definition.string.end.astra"
+						}
+					},
+					"patterns": [
+						{
+							"include": "#escapes"
+						}
+					]
+				},
+				{
+					"begin": "`",
+					"end": "`",
+					"name": "string.interpolated.astra",
+					"beginCaptures": {
+						"0": {
+							"name": "punctuation.definition.string.begin.astra"
+						}
+					},
+					"endCaptures": {
+						"0": {
+							"name": "punctuation.definition.string.end.astra"
+						}
+					},
+					"patterns": [
+						{
+							"include": "#escapes"
+						},
+						{
+							"begin": "\\{",
+							"end": "\\}",
+							"name": "meta.template.expression.astra",
+							"contentName": "meta.embedded.line.astra",
+							"beginCaptures": {
+								"0": {
+									"name": "punctuation.definition.template-expression.begin.astra"
+								}
+							},
+							"endCaptures": {
+								"0": {
+									"name": "punctuation.definition.template-expression.end.astra"
+								}
+							},
+							"patterns": [
+								{
+									"include": "#expression"
+								}
+							]
+						}
+					]
+				}
+			]
+		},
+		"numbers": {
+			"patterns": [
+				{
+					"match": "\\b0[xX][0-9A-Fa-f_]+\\b",
+					"name": "constant.numeric.hex.astra"
+				},
+				{
+					"match": "\\b0[bB][01_]+\\b",
+					"name": "constant.numeric.binary.astra"
+				},
+				{
+					"match": "(?:\\b\\d[\\d_]*(?:\\.[\\d_]*)?|(?<![\\w.])\\.\\d[\\d_]*)(?:[eE][+-]?\\d[\\d_]*)?\\b",
+					"name": "constant.numeric.decimal.astra"
+				}
+			]
+		},
+		"attributes": {
+			"patterns": [
+				{
+					"begin": "(@)(\\[)",
+					"end": "\\]",
+					"beginCaptures": {
+						"1": {
+							"name": "punctuation.definition.attribute.astra"
+						},
+						"2": {
+							"name": "punctuation.definition.attribute.begin.astra"
+						}
+					},
+					"endCaptures": {
+						"0": {
+							"name": "punctuation.definition.attribute.end.astra"
+						}
+					},
+					"name": "meta.attribute.astra",
+					"patterns": [
+						{
+							"match": "[A-Za-z_][A-Za-z0-9_]*",
+							"name": "entity.name.function.decorator.astra"
+						},
+						{
+							"include": "#strings"
+						},
+						{
+							"include": "#numbers"
+						}
+					]
+				},
+				{
+					"match": "(@)([A-Za-z_][A-Za-z0-9_]*)",
+					"captures": {
+						"1": {
+							"name": "punctuation.definition.attribute.astra"
+						},
+						"2": {
+							"name": "entity.name.function.decorator.astra"
+						}
+					},
+					"name": "meta.attribute.astra"
+				}
+			]
+		},
+		"type-declaration": {
+			"patterns": [
+				{
+					"match": "^\\s*(?:(export)\\s+)?(?:(opaque)\\s+)?(type)\\s+(?:(function)\\s+)?([A-Za-z_][A-Za-z0-9_]*)",
+					"captures": {
+						"1": {
+							"name": "storage.modifier.export.astra"
+						},
+						"2": {
+							"name": "storage.modifier.opaque.astra"
+						},
+						"3": {
+							"name": "storage.type.type.astra"
+						},
+						"4": {
+							"name": "storage.type.function.astra"
+						},
+						"5": {
+							"name": "entity.name.type.astra"
+						}
+					}
+				},
+				{
+					"match": "^\\s*(declare)\\s+(?:(extern)\\s+)?(class|type)\\s+([A-Za-z_][A-Za-z0-9_]*)(?:\\s+(extends)\\s+([A-Za-z_][A-Za-z0-9_]*))?",
+					"captures": {
+						"1": {
+							"name": "storage.modifier.declare.astra"
+						},
+						"2": {
+							"name": "storage.modifier.extern.astra"
+						},
+						"3": {
+							"name": "storage.type.class.astra"
+						},
+						"4": {
+							"name": "entity.name.type.class.astra"
+						},
+						"5": {
+							"name": "storage.modifier.extends.astra"
+						},
+						"6": {
+							"name": "entity.other.inherited-class.astra"
+						}
+					}
+				},
+				{
+					"match": "^\\s*(declare)\\s+(function)\\s+([A-Za-z_][A-Za-z0-9_]*)",
+					"captures": {
+						"1": {
+							"name": "storage.modifier.declare.astra"
+						},
+						"2": {
+							"name": "storage.type.function.astra"
+						},
+						"3": {
+							"name": "entity.name.function.astra"
+						}
+					}
+				},
+				{
+					"match": "^\\s*(declare)\\s+([A-Za-z_][A-Za-z0-9_]*)\\s*(?=:)",
+					"captures": {
+						"1": {
+							"name": "storage.modifier.declare.astra"
+						},
+						"2": {
+							"name": "variable.other.global.astra"
+						}
+					}
+				}
+			]
+		},
+		"function-definition": {
+			"patterns": [
+				{
+					"match": "\\b(?:(local|export)\\s+)?(function)\\s+((?:[A-Za-z_][A-Za-z0-9_]*\\s*\\.\\s*)*)([A-Za-z_][A-Za-z0-9_]*)(?:\\s*(:)\\s*([A-Za-z_][A-Za-z0-9_]*))?",
+					"captures": {
+						"1": {
+							"name": "storage.modifier.local.astra"
+						},
+						"2": {
+							"name": "storage.type.function.astra"
+						},
+						"3": {
+							"name": "entity.name.namespace.astra",
+							"patterns": [
+								{
+									"match": "\\.",
+									"name": "punctuation.accessor.astra"
+								}
+							]
+						},
+						"4": {
+							"name": "entity.name.function.astra"
+						},
+						"5": {
+							"name": "punctuation.accessor.method.astra"
+						},
+						"6": {
+							"name": "entity.name.function.method.astra"
+						}
+					}
+				},
+				{
+					"match": "\\bfunction\\b",
+					"name": "storage.type.function.astra"
+				}
+			]
+		},
+		"keywords": {
+			"patterns": [
+				{
+					"match": "\\b(local|const)\\b",
+					"name": "storage.modifier.local.astra"
+				},
+				{
+					"match": "\\b(read|write)\\b(?=[ \\t]+[A-Za-z_][A-Za-z0-9_]*[ \\t]*:)",
+					"name": "storage.modifier.access.astra"
+				},
+				{
+					"match": "\\b(export)\\b(?=\\s+(?:type|opaque|const|function)\\b)",
+					"name": "storage.modifier.export.astra"
+				},
+				{
+					"match": "\\b(if|then|else|elseif|end|for|in|do|while|repeat|until)\\b",
+					"name": "keyword.control.astra"
+				},
+				{
+					"match": "\\b(return|break)\\b",
+					"name": "keyword.control.flow.astra"
+				},
+				{
+					"match": "\\b(continue)\\b(?=\\s*(?:$|--|;|\\bend\\b|\\belse))",
+					"name": "keyword.control.flow.astra"
+				},
+				{
+					"match": "(?<![.:])\\b(try)\\b(?=[ \\t]+(?:[A-Za-z_0-9\\\"'`{(\\[#-]|\\.\\.\\.))",
+					"name": "keyword.control.try.astra"
+				},
+				{
+					"match": "\\b(and|or|not)\\b",
+					"name": "keyword.operator.logical.astra"
+				},
+				{
+					"match": "\\b(nil)\\b",
+					"name": "constant.language.nil.astra"
+				},
+				{
+					"match": "\\b(true|false)\\b",
+					"name": "constant.language.boolean.astra"
+				},
+				{
+					"match": "\\.\\.\\.",
+					"name": "constant.language.vararg.astra"
+				},
+				{
+					"match": "\\b(self)\\b",
+					"name": "variable.language.self.astra"
+				}
+			]
+		},
+		"operators": {
+			"patterns": [
+				{
+					"match": "\\|>",
+					"name": "keyword.operator.pipeline.astra"
+				},
+				{
+					"match": "::",
+					"name": "keyword.operator.cast.astra"
+				},
+				{
+					"match": "->",
+					"name": "keyword.operator.arrow.astra"
+				},
+				{
+					"match": "\\.\\.=?",
+					"name": "keyword.operator.concatenation.astra"
+				},
+				{
+					"match": "(?://|[+\\-*/%^])=",
+					"name": "keyword.operator.assignment.compound.astra"
+				},
+				{
+					"match": "==|~=|<=|>=|<|>",
+					"name": "keyword.operator.comparison.astra"
+				},
+				{
+					"match": "//|[+\\-*/%^]",
+					"name": "keyword.operator.arithmetic.astra"
+				},
+				{
+					"match": "#",
+					"name": "keyword.operator.length.astra"
+				},
+				{
+					"match": "=",
+					"name": "keyword.operator.assignment.astra"
+				},
+				{
+					"match": "[&|?]",
+					"name": "keyword.operator.type.astra"
+				}
+			]
+		},
+		"builtins": {
+			"patterns": [
+				{
+					"match": "(?<![.:])\\b(math|string|table|coroutine|bit32|utf8|os|debug|buffer|vector|task|json)\\b(?=\\s*[.:])",
+					"name": "support.class.library.astra"
+				},
+				{
+					"match": "(?<![.:])\\b(print|warn|error|assert|type|typeof|tostring|tonumber|pairs|ipairs|next|select|pcall|xpcall|require|setmetatable|getmetatable|rawget|rawset|rawequal|rawlen|unpack|collectgarbage|gcinfo|newproxy)\\b(?=\\s*[(\\\"'`{]|\\s*\\[\\[)",
+					"name": "support.function.builtin.astra"
+				},
+				{
+					"match": "(?<![.:])\\b(game|script|world|shared|_G|_VERSION|Enum|Instance|Entities|Entity|System)\\b",
+					"name": "support.variable.global.astra"
+				}
+			]
+		},
+		"calls": {
+			"patterns": [
+				{
+					"match": "(:)\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(?=[(\\\"'`{]|\\[\\[)",
+					"captures": {
+						"1": {
+							"name": "punctuation.accessor.method.astra"
+						},
+						"2": {
+							"name": "entity.name.function.method.call.astra"
+						}
+					}
+				},
+				{
+					"match": "(?<![\\w])([A-Za-z_][A-Za-z0-9_]*)\\s*(?=[(\\\"'`{]|\\[\\[)",
+					"captures": {
+						"1": {
+							"name": "entity.name.function.call.astra"
+						}
+					}
+				}
+			]
+		},
+		"members": {
+			"patterns": [
+				{
+					"match": "(\\.)\\s*([A-Za-z_][A-Za-z0-9_]*)",
+					"captures": {
+						"1": {
+							"name": "punctuation.accessor.astra"
+						},
+						"2": {
+							"name": "variable.other.property.astra"
+						}
+					}
+				}
+			]
+		},
+		"constants": {
+			"match": "\\b[A-Z][A-Z0-9_]*[A-Z0-9]\\b",
+			"name": "variable.other.constant.astra"
+		},
+		"punctuation": {
+			"patterns": [
+				{
+					"match": "[,;]",
+					"name": "punctuation.separator.astra"
+				},
+				{
+					"match": "[()]",
+					"name": "punctuation.brackets.round.astra"
+				},
+				{
+					"match": "[\\[\\]]",
+					"name": "punctuation.brackets.square.astra"
+				},
+				{
+					"match": "[{}]",
+					"name": "punctuation.brackets.curly.astra"
+				},
+				{
+					"match": ":",
+					"name": "punctuation.separator.type.astra"
+				}
+			]
+		},
+		"expression": {
+			"patterns": [
+				{
+					"include": "#comments"
+				},
+				{
+					"include": "#strings"
+				},
+				{
+					"include": "#numbers"
+				},
+				{
+					"include": "#attributes"
+				},
+				{
+					"include": "#type-declaration"
+				},
+				{
+					"include": "#function-definition"
+				},
+				{
+					"include": "#keywords"
+				},
+				{
+					"include": "#builtins"
+				},
+				{
+					"include": "#calls"
+				},
+				{
+					"include": "#members"
+				},
+				{
+					"include": "#operators"
+				},
+				{
+					"include": "#constants"
+				},
+				{
+					"include": "#punctuation"
+				}
+			]
+		}
+	}
+}
